@@ -3,7 +3,7 @@ Cloudsmith API (v1)
 
 The API to the Cloudsmith Service
 
-API version: 1.1528.2
+API version: 1.1557.0
 Contact: support@cloudsmith.io
 */
 
@@ -61,6 +61,8 @@ type RepositoryCreateRequest struct {
 	MovePackages *string `json:"move_packages,omitempty"`
 	// A descriptive name for the repository.
 	Name string `json:"name" validate:"regexp=^\\\\w[\\\\w \\\\-'\\\\.\\/()]+$"`
+	// If checked, npm packages cached from an upstream are served with Cloudsmith's own publish time and signature instead of the upstream's. Otherwise the upstream's are served, and left out when the upstream didn't provide them.
+	NpmServeCloudsmithPublishData *bool `json:"npm_serve_cloudsmith_publish_data,omitempty"`
 	// If checked, npm distribution tags from configured upstreams will take precedence over matching local tags. When both upstream and local repositories have the same tag name (e.g., 'latest'), the upstream tag will be used instead of the local one, even if the local repository has a semantically higher version.
 	NpmUpstreamTagsTakePrecedence *bool `json:"npm_upstream_tags_take_precedence,omitempty"`
 	// When enabled, all pushed (or pulled from upstream) nuget packages and artifacts will be signed using the repository's X.509 RSA certificate. Additionally, the nuget RepositorySignature index will list all of the repository's signing certificates including the ones from configured upstreams.
@@ -832,6 +834,38 @@ func (o *RepositoryCreateRequest) GetNameOk() (*string, bool) {
 // SetName sets field value
 func (o *RepositoryCreateRequest) SetName(v string) {
 	o.Name = v
+}
+
+// GetNpmServeCloudsmithPublishData returns the NpmServeCloudsmithPublishData field value if set, zero value otherwise.
+func (o *RepositoryCreateRequest) GetNpmServeCloudsmithPublishData() bool {
+	if o == nil || IsNil(o.NpmServeCloudsmithPublishData) {
+		var ret bool
+		return ret
+	}
+	return *o.NpmServeCloudsmithPublishData
+}
+
+// GetNpmServeCloudsmithPublishDataOk returns a tuple with the NpmServeCloudsmithPublishData field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RepositoryCreateRequest) GetNpmServeCloudsmithPublishDataOk() (*bool, bool) {
+	if o == nil || IsNil(o.NpmServeCloudsmithPublishData) {
+		return nil, false
+	}
+	return o.NpmServeCloudsmithPublishData, true
+}
+
+// HasNpmServeCloudsmithPublishData returns a boolean if a field has been set.
+func (o *RepositoryCreateRequest) HasNpmServeCloudsmithPublishData() bool {
+	if o != nil && !IsNil(o.NpmServeCloudsmithPublishData) {
+		return true
+	}
+
+	return false
+}
+
+// SetNpmServeCloudsmithPublishData gets a reference to the given bool and assigns it to the NpmServeCloudsmithPublishData field.
+func (o *RepositoryCreateRequest) SetNpmServeCloudsmithPublishData(v bool) {
+	o.NpmServeCloudsmithPublishData = &v
 }
 
 // GetNpmUpstreamTagsTakePrecedence returns the NpmUpstreamTagsTakePrecedence field value if set, zero value otherwise.
@@ -1852,6 +1886,9 @@ func (o RepositoryCreateRequest) ToMap() (map[string]interface{}, error) {
 		toSerialize["move_packages"] = o.MovePackages
 	}
 	toSerialize["name"] = o.Name
+	if !IsNil(o.NpmServeCloudsmithPublishData) {
+		toSerialize["npm_serve_cloudsmith_publish_data"] = o.NpmServeCloudsmithPublishData
+	}
 	if !IsNil(o.NpmUpstreamTagsTakePrecedence) {
 		toSerialize["npm_upstream_tags_take_precedence"] = o.NpmUpstreamTagsTakePrecedence
 	}
@@ -2002,6 +2039,7 @@ func (o *RepositoryCreateRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "move_own")
 		delete(additionalProperties, "move_packages")
 		delete(additionalProperties, "name")
+		delete(additionalProperties, "npm_serve_cloudsmith_publish_data")
 		delete(additionalProperties, "npm_upstream_tags_take_precedence")
 		delete(additionalProperties, "nuget_native_signing_enabled")
 		delete(additionalProperties, "open_source_license")
