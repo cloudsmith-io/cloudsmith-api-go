@@ -36,8 +36,9 @@ Name | Type | Description | Notes
 **IsDeleteable** | Pointer to **bool** |  | [optional] [readonly] 
 **IsDownloadable** | Pointer to **bool** |  | [optional] [readonly] 
 **IsHidden** | Pointer to **bool** |  | [optional] [readonly] 
-**IsMalwareDetected** | Pointer to **bool** | Whether the package has been detected as containing malware. Requires Ultra plan. | [optional] [readonly] 
+**IsMalwareDetected** | Pointer to **NullableBool** | Whether the package has been detected as containing malware. Null when unknown: the package can&#39;t be scanned, hasn&#39;t finished syncing, or its summary is still being computed. Requires Ultra plan. | [optional] [readonly] 
 **IsMoveable** | Pointer to **bool** |  | [optional] [readonly] 
+**IsOsvSupported** | Pointer to **bool** | Whether OSV vulnerability scanning supports this package&#39;s format. | [optional] [readonly] 
 **IsQuarantinable** | Pointer to **bool** |  | [optional] [readonly] 
 **IsQuarantined** | Pointer to **bool** |  | [optional] [readonly] 
 **IsResyncable** | Pointer to **bool** |  | [optional] [readonly] 
@@ -1015,6 +1016,16 @@ SetIsMalwareDetected sets IsMalwareDetected field to given value.
 
 HasIsMalwareDetected returns a boolean if a field has been set.
 
+### SetIsMalwareDetectedNil
+
+`func (o *PackageDetail) SetIsMalwareDetectedNil(b bool)`
+
+ SetIsMalwareDetectedNil sets the value for IsMalwareDetected to be an explicit nil
+
+### UnsetIsMalwareDetected
+`func (o *PackageDetail) UnsetIsMalwareDetected()`
+
+UnsetIsMalwareDetected ensures that no value is present for IsMalwareDetected, not even an explicit nil
 ### GetIsMoveable
 
 `func (o *PackageDetail) GetIsMoveable() bool`
@@ -1039,6 +1050,31 @@ SetIsMoveable sets IsMoveable field to given value.
 `func (o *PackageDetail) HasIsMoveable() bool`
 
 HasIsMoveable returns a boolean if a field has been set.
+
+### GetIsOsvSupported
+
+`func (o *PackageDetail) GetIsOsvSupported() bool`
+
+GetIsOsvSupported returns the IsOsvSupported field if non-nil, zero value otherwise.
+
+### GetIsOsvSupportedOk
+
+`func (o *PackageDetail) GetIsOsvSupportedOk() (*bool, bool)`
+
+GetIsOsvSupportedOk returns a tuple with the IsOsvSupported field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsOsvSupported
+
+`func (o *PackageDetail) SetIsOsvSupported(v bool)`
+
+SetIsOsvSupported sets IsOsvSupported field to given value.
+
+### HasIsOsvSupported
+
+`func (o *PackageDetail) HasIsOsvSupported() bool`
+
+HasIsOsvSupported returns a boolean if a field has been set.
 
 ### GetIsQuarantinable
 

@@ -3,7 +3,7 @@ Cloudsmith API (v1)
 
 The API to the Cloudsmith Service
 
-API version: 1.1528.2
+API version: 1.1564.0
 Contact: support@cloudsmith.io
 */
 
@@ -32,10 +32,12 @@ type RecycleBinPackage struct {
 	// Information about the retention rule that triggered deletion (if any).
 	InvokedRetentionRule map[string]string `json:"invoked_retention_rule,omitempty"`
 	IsDeleteable         *bool             `json:"is_deleteable,omitempty"`
-	// Whether the package has been detected as containing malware. Requires Ultra plan.
-	IsMalwareDetected *bool `json:"is_malware_detected,omitempty"`
-	IsQuarantined     *bool `json:"is_quarantined,omitempty"`
-	IsRestorable      *bool `json:"is_restorable,omitempty"`
+	// Whether the package has been detected as containing malware. Null when unknown: the package can't be scanned, hasn't finished syncing, or its summary is still being computed. Requires Ultra plan.
+	IsMalwareDetected NullableBool `json:"is_malware_detected,omitempty"`
+	// Whether OSV vulnerability scanning supports this package's format.
+	IsOsvSupported *bool `json:"is_osv_supported,omitempty"`
+	IsQuarantined  *bool `json:"is_quarantined,omitempty"`
+	IsRestorable   *bool `json:"is_restorable,omitempty"`
 	// The name of this package.
 	Name NullableString `json:"name,omitempty"`
 	// Whether or not the package has violated any policy.
@@ -362,36 +364,79 @@ func (o *RecycleBinPackage) SetIsDeleteable(v bool) {
 	o.IsDeleteable = &v
 }
 
-// GetIsMalwareDetected returns the IsMalwareDetected field value if set, zero value otherwise.
+// GetIsMalwareDetected returns the IsMalwareDetected field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *RecycleBinPackage) GetIsMalwareDetected() bool {
-	if o == nil || IsNil(o.IsMalwareDetected) {
+	if o == nil || IsNil(o.IsMalwareDetected.Get()) {
 		var ret bool
 		return ret
 	}
-	return *o.IsMalwareDetected
+	return *o.IsMalwareDetected.Get()
 }
 
 // GetIsMalwareDetectedOk returns a tuple with the IsMalwareDetected field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *RecycleBinPackage) GetIsMalwareDetectedOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsMalwareDetected) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IsMalwareDetected, true
+	return o.IsMalwareDetected.Get(), o.IsMalwareDetected.IsSet()
 }
 
 // HasIsMalwareDetected returns a boolean if a field has been set.
 func (o *RecycleBinPackage) HasIsMalwareDetected() bool {
-	if o != nil && !IsNil(o.IsMalwareDetected) {
+	if o != nil && o.IsMalwareDetected.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetIsMalwareDetected gets a reference to the given bool and assigns it to the IsMalwareDetected field.
+// SetIsMalwareDetected gets a reference to the given NullableBool and assigns it to the IsMalwareDetected field.
 func (o *RecycleBinPackage) SetIsMalwareDetected(v bool) {
-	o.IsMalwareDetected = &v
+	o.IsMalwareDetected.Set(&v)
+}
+
+// SetIsMalwareDetectedNil sets the value for IsMalwareDetected to be an explicit nil
+func (o *RecycleBinPackage) SetIsMalwareDetectedNil() {
+	o.IsMalwareDetected.Set(nil)
+}
+
+// UnsetIsMalwareDetected ensures that no value is present for IsMalwareDetected, not even an explicit nil
+func (o *RecycleBinPackage) UnsetIsMalwareDetected() {
+	o.IsMalwareDetected.Unset()
+}
+
+// GetIsOsvSupported returns the IsOsvSupported field value if set, zero value otherwise.
+func (o *RecycleBinPackage) GetIsOsvSupported() bool {
+	if o == nil || IsNil(o.IsOsvSupported) {
+		var ret bool
+		return ret
+	}
+	return *o.IsOsvSupported
+}
+
+// GetIsOsvSupportedOk returns a tuple with the IsOsvSupported field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RecycleBinPackage) GetIsOsvSupportedOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsOsvSupported) {
+		return nil, false
+	}
+	return o.IsOsvSupported, true
+}
+
+// HasIsOsvSupported returns a boolean if a field has been set.
+func (o *RecycleBinPackage) HasIsOsvSupported() bool {
+	if o != nil && !IsNil(o.IsOsvSupported) {
+		return true
+	}
+
+	return false
+}
+
+// SetIsOsvSupported gets a reference to the given bool and assigns it to the IsOsvSupported field.
+func (o *RecycleBinPackage) SetIsOsvSupported(v bool) {
+	o.IsOsvSupported = &v
 }
 
 // GetIsQuarantined returns the IsQuarantined field value if set, zero value otherwise.
@@ -1027,8 +1072,11 @@ func (o RecycleBinPackage) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IsDeleteable) {
 		toSerialize["is_deleteable"] = o.IsDeleteable
 	}
-	if !IsNil(o.IsMalwareDetected) {
-		toSerialize["is_malware_detected"] = o.IsMalwareDetected
+	if o.IsMalwareDetected.IsSet() {
+		toSerialize["is_malware_detected"] = o.IsMalwareDetected.Get()
+	}
+	if !IsNil(o.IsOsvSupported) {
+		toSerialize["is_osv_supported"] = o.IsOsvSupported
 	}
 	if !IsNil(o.IsQuarantined) {
 		toSerialize["is_quarantined"] = o.IsQuarantined
@@ -1112,6 +1160,7 @@ func (o *RecycleBinPackage) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "invoked_retention_rule")
 		delete(additionalProperties, "is_deleteable")
 		delete(additionalProperties, "is_malware_detected")
+		delete(additionalProperties, "is_osv_supported")
 		delete(additionalProperties, "is_quarantined")
 		delete(additionalProperties, "is_restorable")
 		delete(additionalProperties, "name")

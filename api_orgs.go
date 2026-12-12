@@ -3,7 +3,7 @@ Cloudsmith API (v1)
 
 The API to the Cloudsmith Service
 
-API version: 1.1528.2
+API version: 1.1564.0
 Contact: support@cloudsmith.io
 */
 
@@ -5408,9 +5408,9 @@ func (r ApiOrgsMembersRemoveRequest) Execute() (*http.Response, error) {
 }
 
 /*
-OrgsMembersRemove Removes a member from the organization (deprecated, use DELETE instead).
+OrgsMembersRemove Removes a member from the organization.
 
-Removes a member from the organization (deprecated, use DELETE instead).
+Removes a member from the organization.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param org
@@ -5429,7 +5429,7 @@ func (a *OrgsApiService) OrgsMembersRemove(ctx context.Context, org string, memb
 // Execute executes the request
 func (a *OrgsApiService) OrgsMembersRemoveExecute(r ApiOrgsMembersRemoveRequest) (*http.Response, error) {
 	var (
-		localVarHTTPMethod = http.MethodGet
+		localVarHTTPMethod = http.MethodDelete
 		localVarPostBody   interface{}
 		formFiles          []formFile
 	)

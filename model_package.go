@@ -3,7 +3,7 @@ Cloudsmith API (v1)
 
 The API to the Cloudsmith Service
 
-API version: 1.1528.2
+API version: 1.1564.0
 Contact: support@cloudsmith.io
 */
 
@@ -60,12 +60,14 @@ type Package struct {
 	IsDeleteable   *bool              `json:"is_deleteable,omitempty"`
 	IsDownloadable *bool              `json:"is_downloadable,omitempty"`
 	IsHidden       *bool              `json:"is_hidden,omitempty"`
-	// Whether the package has been detected as containing malware. Requires Ultra plan.
-	IsMalwareDetected *bool `json:"is_malware_detected,omitempty"`
-	IsMoveable        *bool `json:"is_moveable,omitempty"`
-	IsQuarantinable   *bool `json:"is_quarantinable,omitempty"`
-	IsQuarantined     *bool `json:"is_quarantined,omitempty"`
-	IsResyncable      *bool `json:"is_resyncable,omitempty"`
+	// Whether the package has been detected as containing malware. Null when unknown: the package can't be scanned, hasn't finished syncing, or its summary is still being computed. Requires Ultra plan.
+	IsMalwareDetected NullableBool `json:"is_malware_detected,omitempty"`
+	IsMoveable        *bool        `json:"is_moveable,omitempty"`
+	// Whether OSV vulnerability scanning supports this package's format.
+	IsOsvSupported  *bool `json:"is_osv_supported,omitempty"`
+	IsQuarantinable *bool `json:"is_quarantinable,omitempty"`
+	IsQuarantined   *bool `json:"is_quarantined,omitempty"`
+	IsResyncable    *bool `json:"is_resyncable,omitempty"`
 	// Deprecated. Whether the package can be scanned for vulnerabilities.
 	IsSecurityScannable *bool `json:"is_security_scannable,omitempty"`
 	IsSyncAwaiting      *bool `json:"is_sync_awaiting,omitempty"`
@@ -1247,36 +1249,47 @@ func (o *Package) SetIsHidden(v bool) {
 	o.IsHidden = &v
 }
 
-// GetIsMalwareDetected returns the IsMalwareDetected field value if set, zero value otherwise.
+// GetIsMalwareDetected returns the IsMalwareDetected field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Package) GetIsMalwareDetected() bool {
-	if o == nil || IsNil(o.IsMalwareDetected) {
+	if o == nil || IsNil(o.IsMalwareDetected.Get()) {
 		var ret bool
 		return ret
 	}
-	return *o.IsMalwareDetected
+	return *o.IsMalwareDetected.Get()
 }
 
 // GetIsMalwareDetectedOk returns a tuple with the IsMalwareDetected field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Package) GetIsMalwareDetectedOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsMalwareDetected) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IsMalwareDetected, true
+	return o.IsMalwareDetected.Get(), o.IsMalwareDetected.IsSet()
 }
 
 // HasIsMalwareDetected returns a boolean if a field has been set.
 func (o *Package) HasIsMalwareDetected() bool {
-	if o != nil && !IsNil(o.IsMalwareDetected) {
+	if o != nil && o.IsMalwareDetected.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetIsMalwareDetected gets a reference to the given bool and assigns it to the IsMalwareDetected field.
+// SetIsMalwareDetected gets a reference to the given NullableBool and assigns it to the IsMalwareDetected field.
 func (o *Package) SetIsMalwareDetected(v bool) {
-	o.IsMalwareDetected = &v
+	o.IsMalwareDetected.Set(&v)
+}
+
+// SetIsMalwareDetectedNil sets the value for IsMalwareDetected to be an explicit nil
+func (o *Package) SetIsMalwareDetectedNil() {
+	o.IsMalwareDetected.Set(nil)
+}
+
+// UnsetIsMalwareDetected ensures that no value is present for IsMalwareDetected, not even an explicit nil
+func (o *Package) UnsetIsMalwareDetected() {
+	o.IsMalwareDetected.Unset()
 }
 
 // GetIsMoveable returns the IsMoveable field value if set, zero value otherwise.
@@ -1309,6 +1322,38 @@ func (o *Package) HasIsMoveable() bool {
 // SetIsMoveable gets a reference to the given bool and assigns it to the IsMoveable field.
 func (o *Package) SetIsMoveable(v bool) {
 	o.IsMoveable = &v
+}
+
+// GetIsOsvSupported returns the IsOsvSupported field value if set, zero value otherwise.
+func (o *Package) GetIsOsvSupported() bool {
+	if o == nil || IsNil(o.IsOsvSupported) {
+		var ret bool
+		return ret
+	}
+	return *o.IsOsvSupported
+}
+
+// GetIsOsvSupportedOk returns a tuple with the IsOsvSupported field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Package) GetIsOsvSupportedOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsOsvSupported) {
+		return nil, false
+	}
+	return o.IsOsvSupported, true
+}
+
+// HasIsOsvSupported returns a boolean if a field has been set.
+func (o *Package) HasIsOsvSupported() bool {
+	if o != nil && !IsNil(o.IsOsvSupported) {
+		return true
+	}
+
+	return false
+}
+
+// SetIsOsvSupported gets a reference to the given bool and assigns it to the IsOsvSupported field.
+func (o *Package) SetIsOsvSupported(v bool) {
+	o.IsOsvSupported = &v
 }
 
 // GetIsQuarantinable returns the IsQuarantinable field value if set, zero value otherwise.
@@ -3553,11 +3598,14 @@ func (o Package) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IsHidden) {
 		toSerialize["is_hidden"] = o.IsHidden
 	}
-	if !IsNil(o.IsMalwareDetected) {
-		toSerialize["is_malware_detected"] = o.IsMalwareDetected
+	if o.IsMalwareDetected.IsSet() {
+		toSerialize["is_malware_detected"] = o.IsMalwareDetected.Get()
 	}
 	if !IsNil(o.IsMoveable) {
 		toSerialize["is_moveable"] = o.IsMoveable
+	}
+	if !IsNil(o.IsOsvSupported) {
+		toSerialize["is_osv_supported"] = o.IsOsvSupported
 	}
 	if !IsNil(o.IsQuarantinable) {
 		toSerialize["is_quarantinable"] = o.IsQuarantinable
@@ -3797,6 +3845,7 @@ func (o *Package) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "is_hidden")
 		delete(additionalProperties, "is_malware_detected")
 		delete(additionalProperties, "is_moveable")
+		delete(additionalProperties, "is_osv_supported")
 		delete(additionalProperties, "is_quarantinable")
 		delete(additionalProperties, "is_quarantined")
 		delete(additionalProperties, "is_resyncable")
