@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **MoveOwn** | Pointer to **bool** | If checked, users can move any of their own packages that they have uploaded, assuming that they still have write privilege for the repository. This takes precedence over privileges configured in the &#39;Access Controls&#39; section of the repository, and any inherited from the org. | [optional] 
 **MovePackages** | Pointer to **string** | This defines the minimum level of privilege required for a user to move packages. Unless the package was uploaded by that user, in which the permission may be overridden by the user-specific move setting. | [optional] [default to "Admin"]
 **Name** | Pointer to **string** | A descriptive name for the repository. | [optional] 
+**NpmServeCloudsmithPublishData** | Pointer to **bool** | If checked, npm packages cached from an upstream are served with Cloudsmith&#39;s own publish time and signature instead of the upstream&#39;s. Otherwise the upstream&#39;s are served, and left out when the upstream didn&#39;t provide them. | [optional] 
 **NpmUpstreamTagsTakePrecedence** | Pointer to **bool** | If checked, npm distribution tags from configured upstreams will take precedence over matching local tags. When both upstream and local repositories have the same tag name (e.g., &#39;latest&#39;), the upstream tag will be used instead of the local one, even if the local repository has a semantically higher version. | [optional] 
 **NugetNativeSigningEnabled** | Pointer to **bool** | When enabled, all pushed (or pulled from upstream) nuget packages and artifacts will be signed using the repository&#39;s X.509 RSA certificate. Additionally, the nuget RepositorySignature index will list all of the repository&#39;s signing certificates including the ones from configured upstreams. | [optional] 
 **OpenSourceLicense** | Pointer to **NullableString** | The SPDX identifier of the open source license. | [optional] 
@@ -571,6 +572,31 @@ SetName sets Name field to given value.
 `func (o *RepositoryRequestPatch) HasName() bool`
 
 HasName returns a boolean if a field has been set.
+
+### GetNpmServeCloudsmithPublishData
+
+`func (o *RepositoryRequestPatch) GetNpmServeCloudsmithPublishData() bool`
+
+GetNpmServeCloudsmithPublishData returns the NpmServeCloudsmithPublishData field if non-nil, zero value otherwise.
+
+### GetNpmServeCloudsmithPublishDataOk
+
+`func (o *RepositoryRequestPatch) GetNpmServeCloudsmithPublishDataOk() (*bool, bool)`
+
+GetNpmServeCloudsmithPublishDataOk returns a tuple with the NpmServeCloudsmithPublishData field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNpmServeCloudsmithPublishData
+
+`func (o *RepositoryRequestPatch) SetNpmServeCloudsmithPublishData(v bool)`
+
+SetNpmServeCloudsmithPublishData sets NpmServeCloudsmithPublishData field to given value.
+
+### HasNpmServeCloudsmithPublishData
+
+`func (o *RepositoryRequestPatch) HasNpmServeCloudsmithPublishData() bool`
+
+HasNpmServeCloudsmithPublishData returns a boolean if a field has been set.
 
 ### GetNpmUpstreamTagsTakePrecedence
 

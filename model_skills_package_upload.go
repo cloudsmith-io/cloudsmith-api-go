@@ -3,7 +3,7 @@ Cloudsmith API (v1)
 
 The API to the Cloudsmith Service
 
-API version: 1.1528.2
+API version: 1.1585.0
 Contact: support@cloudsmith.io
 */
 
@@ -22,8 +22,9 @@ var _ MappedNullable = &SkillsPackageUpload{}
 
 // SkillsPackageUpload struct for SkillsPackageUpload
 type SkillsPackageUpload struct {
-	Architectures  []Architecture `json:"architectures,omitempty"`
-	CdnUrl         NullableString `json:"cdn_url,omitempty"`
+	Architectures []Architecture `json:"architectures,omitempty"`
+	CdnUrl        NullableString `json:"cdn_url,omitempty"`
+	// The changes in this version of the skill or plugin, stored as the package's release notes.
 	Changelog      NullableString `json:"changelog,omitempty"`
 	ChecksumMd5    *string        `json:"checksum_md5,omitempty"`
 	ChecksumSha1   *string        `json:"checksum_sha1,omitempty"`
@@ -72,13 +73,14 @@ type SkillsPackageUpload struct {
 	IsSyncInFlight      *bool `json:"is_sync_in_flight,omitempty"`
 	IsSyncInProgress    *bool `json:"is_sync_in_progress,omitempty"`
 	// The license of this package.
-	License             NullableString `json:"license,omitempty"`
-	Name                string         `json:"name" validate:"regexp=^[a-z0-9]+(?:-[a-z0-9]+)*$"`
-	Namespace           *string        `json:"namespace,omitempty"`
-	NamespaceUrl        *string        `json:"namespace_url,omitempty"`
-	NumFiles            *int64         `json:"num_files,omitempty"`
-	OriginRepository    *string        `json:"origin_repository,omitempty"`
-	OriginRepositoryUrl *string        `json:"origin_repository_url,omitempty"`
+	License NullableString `json:"license,omitempty"`
+	// The name of the skill or plugin: lowercase letters, digits and single hyphens, such as 'example-skill'. When the package syncs, the name in its SKILL.md, or in .claude-plugin/plugin.json for a plugin, replaces this one.
+	Name                string  `json:"name" validate:"regexp=^[a-z0-9]+(?:-[a-z0-9]+)*$"`
+	Namespace           *string `json:"namespace,omitempty"`
+	NamespaceUrl        *string `json:"namespace_url,omitempty"`
+	NumFiles            *int64  `json:"num_files,omitempty"`
+	OriginRepository    *string `json:"origin_repository,omitempty"`
+	OriginRepositoryUrl *string `json:"origin_repository_url,omitempty"`
 	// Whether the package's SPDX license is OSI-approved.
 	OsiApproved *bool `json:"osi_approved,omitempty"`
 	// The type of package contents.
@@ -145,8 +147,9 @@ type SkillsPackageUpload struct {
 	UploadedAt  *time.Time `json:"uploaded_at,omitempty"`
 	Uploader    *string    `json:"uploader,omitempty"`
 	UploaderUrl *string    `json:"uploader_url,omitempty"`
-	Version     string     `json:"version"`
-	VersionOrig *string    `json:"version_orig,omitempty"`
+	// The version of the skill or plugin: a complete semantic version, such as '1.0.0', or a full git commit SHA. When a plugin syncs, the version in its .claude-plugin/plugin.json, if it has one, replaces this one.
+	Version     string  `json:"version"`
+	VersionOrig *string `json:"version_orig,omitempty"`
 	// Deprecated. The URL of the package's vulnerability scan results.
 	VulnerabilityScanResultsUrl *string `json:"vulnerability_scan_results_url,omitempty"`
 	AdditionalProperties        map[string]interface{}

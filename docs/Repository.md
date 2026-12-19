@@ -35,6 +35,7 @@ Name | Type | Description | Notes
 **Name** | **string** | A descriptive name for the repository. | 
 **Namespace** | Pointer to **string** | Namespace to which this repository belongs. | [optional] [readonly] 
 **NamespaceUrl** | Pointer to **string** | API endpoint where data about this namespace can be retrieved. | [optional] [readonly] 
+**NpmServeCloudsmithPublishData** | Pointer to **bool** | If checked, npm packages cached from an upstream are served with Cloudsmith&#39;s own publish time and signature instead of the upstream&#39;s. Otherwise the upstream&#39;s are served, and left out when the upstream didn&#39;t provide them. | [optional] 
 **NpmUpstreamTagsTakePrecedence** | Pointer to **bool** | If checked, npm distribution tags from configured upstreams will take precedence over matching local tags. When both upstream and local repositories have the same tag name (e.g., &#39;latest&#39;), the upstream tag will be used instead of the local one, even if the local repository has a semantically higher version. | [optional] 
 **NugetNativeSigningEnabled** | Pointer to **bool** | When enabled, all pushed (or pulled from upstream) nuget packages and artifacts will be signed using the repository&#39;s X.509 RSA certificate. Additionally, the nuget RepositorySignature index will list all of the repository&#39;s signing certificates including the ones from configured upstreams. | [optional] 
 **NumDownloads** | Pointer to **int64** | The number of downloads for packages in the repository. | [optional] [readonly] 
@@ -886,6 +887,31 @@ SetNamespaceUrl sets NamespaceUrl field to given value.
 `func (o *Repository) HasNamespaceUrl() bool`
 
 HasNamespaceUrl returns a boolean if a field has been set.
+
+### GetNpmServeCloudsmithPublishData
+
+`func (o *Repository) GetNpmServeCloudsmithPublishData() bool`
+
+GetNpmServeCloudsmithPublishData returns the NpmServeCloudsmithPublishData field if non-nil, zero value otherwise.
+
+### GetNpmServeCloudsmithPublishDataOk
+
+`func (o *Repository) GetNpmServeCloudsmithPublishDataOk() (*bool, bool)`
+
+GetNpmServeCloudsmithPublishDataOk returns a tuple with the NpmServeCloudsmithPublishData field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNpmServeCloudsmithPublishData
+
+`func (o *Repository) SetNpmServeCloudsmithPublishData(v bool)`
+
+SetNpmServeCloudsmithPublishData sets NpmServeCloudsmithPublishData field to given value.
+
+### HasNpmServeCloudsmithPublishData
+
+`func (o *Repository) HasNpmServeCloudsmithPublishData() bool`
+
+HasNpmServeCloudsmithPublishData returns a boolean if a field has been set.
 
 ### GetNpmUpstreamTagsTakePrecedence
 
