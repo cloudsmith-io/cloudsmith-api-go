@@ -3,7 +3,7 @@ Cloudsmith API (v1)
 
 The API to the Cloudsmith Service
 
-API version: 1.1528.2
+API version: 1.1585.0
 Contact: support@cloudsmith.io
 */
 
@@ -21,8 +21,10 @@ var _ MappedNullable = &SkillsPackageUploadRequest{}
 
 // SkillsPackageUploadRequest struct for SkillsPackageUploadRequest
 type SkillsPackageUploadRequest struct {
+	// The changes in this version of the skill or plugin, stored as the package's release notes.
 	Changelog NullableString `json:"changelog,omitempty"`
-	Name      string         `json:"name" validate:"regexp=^[a-z0-9]+(?:-[a-z0-9]+)*$"`
+	// The name of the skill or plugin: lowercase letters, digits and single hyphens, such as 'example-skill'. When the package syncs, the name in its SKILL.md, or in .claude-plugin/plugin.json for a plugin, replaces this one.
+	Name string `json:"name" validate:"regexp=^[a-z0-9]+(?:-[a-z0-9]+)*$"`
 	// The primary file for the package.
 	PackageFile string `json:"package_file"`
 	// The release notes for this package (if any).
@@ -30,8 +32,9 @@ type SkillsPackageUploadRequest struct {
 	// If true, the uploaded package will overwrite any others with the same attributes (e.g. same version); otherwise, it will be flagged as a duplicate.
 	Republish *bool `json:"republish,omitempty"`
 	// A comma-separated values list of tags to add to the package.
-	Tags                 NullableString `json:"tags,omitempty"`
-	Version              string         `json:"version"`
+	Tags NullableString `json:"tags,omitempty"`
+	// The version of the skill or plugin: a complete semantic version, such as '1.0.0', or a full git commit SHA. When a plugin syncs, the version in its .claude-plugin/plugin.json, if it has one, replaces this one.
+	Version              string `json:"version"`
 	AdditionalProperties map[string]interface{}
 }
 
