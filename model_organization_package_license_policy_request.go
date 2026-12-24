@@ -3,7 +3,7 @@ Cloudsmith API (v1)
 
 The API to the Cloudsmith Service
 
-API version: 1.1528.2
+API version: 1.1593.6
 Contact: support@cloudsmith.io
 */
 

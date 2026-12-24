@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Changelog** | Pointer to **NullableString** |  | [optional] 
-**Name** | **string** |  | 
+**Changelog** | Pointer to **NullableString** | The changes in this version of the skill or plugin, stored as the package&#39;s release notes. | [optional] 
+**Name** | **string** | The name of the skill or plugin: lowercase letters, digits and single hyphens, such as &#39;example-skill&#39;. When the package syncs, the name in its SKILL.md, or in .claude-plugin/plugin.json for a plugin, replaces this one. | 
 **PackageFile** | **string** | The primary file for the package. | 
 **ReleaseNotes** | Pointer to **NullableString** | The release notes for this package (if any). | [optional] 
 **Republish** | Pointer to **bool** | If true, the uploaded package will overwrite any others with the same attributes (e.g. same version); otherwise, it will be flagged as a duplicate. | [optional] 
 **Tags** | Pointer to **NullableString** | A comma-separated values list of tags to add to the package. | [optional] 
-**Version** | **string** |  | 
+**Version** | **string** | The version of the skill or plugin: a complete semantic version, such as &#39;1.0.0&#39;, or a full git commit SHA. When a plugin syncs, the version in its .claude-plugin/plugin.json, if it has one, replaces this one. | 
 
 ## Methods
 

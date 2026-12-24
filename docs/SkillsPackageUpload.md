@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Architectures** | Pointer to [**[]Architecture**](Architecture.md) |  | [optional] [readonly] 
 **CdnUrl** | Pointer to **NullableString** |  | [optional] [readonly] 
-**Changelog** | Pointer to **NullableString** |  | [optional] 
+**Changelog** | Pointer to **NullableString** | The changes in this version of the skill or plugin, stored as the package&#39;s release notes. | [optional] 
 **ChecksumMd5** | Pointer to **string** |  | [optional] [readonly] 
 **ChecksumSha1** | Pointer to **string** |  | [optional] [readonly] 
 **ChecksumSha256** | Pointer to **string** |  | [optional] [readonly] 
@@ -46,7 +46,7 @@ Name | Type | Description | Notes
 **IsSyncInFlight** | Pointer to **bool** |  | [optional] [readonly] 
 **IsSyncInProgress** | Pointer to **bool** |  | [optional] [readonly] 
 **License** | Pointer to **NullableString** | The license of this package. | [optional] [readonly] 
-**Name** | **string** |  | 
+**Name** | **string** | The name of the skill or plugin: lowercase letters, digits and single hyphens, such as &#39;example-skill&#39;. When the package syncs, the name in its SKILL.md, or in .claude-plugin/plugin.json for a plugin, replaces this one. | 
 **Namespace** | Pointer to **string** |  | [optional] [readonly] 
 **NamespaceUrl** | Pointer to **string** |  | [optional] [readonly] 
 **NumFiles** | Pointer to **int64** |  | [optional] [readonly] 
@@ -92,7 +92,7 @@ Name | Type | Description | Notes
 **UploadedAt** | Pointer to **time.Time** | The date this package was uploaded. | [optional] [readonly] 
 **Uploader** | Pointer to **string** |  | [optional] [readonly] 
 **UploaderUrl** | Pointer to **string** |  | [optional] [readonly] 
-**Version** | **string** |  | 
+**Version** | **string** | The version of the skill or plugin: a complete semantic version, such as &#39;1.0.0&#39;, or a full git commit SHA. When a plugin syncs, the version in its .claude-plugin/plugin.json, if it has one, replaces this one. | 
 **VersionOrig** | Pointer to **string** |  | [optional] [readonly] 
 **VulnerabilityScanResultsUrl** | Pointer to **string** | Deprecated. The URL of the package&#39;s vulnerability scan results. | [optional] [readonly] 
 
